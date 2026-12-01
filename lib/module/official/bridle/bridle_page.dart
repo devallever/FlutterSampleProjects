@@ -1,5 +1,6 @@
-
 import 'package:material_ui/material_ui.dart';
+//game.dart
+import 'game.dart';
 
 class BridlePage extends StatelessWidget {
   const BridlePage({super.key});
@@ -17,7 +18,11 @@ class BridlePage extends StatelessWidget {
           // Here we take the value from the MyHomePage object that was created by
           // the App.build method, and use it to set our appbar title.
           title: const Text('Bridle'),
+        ),
+        body: const Center(
+          child: Text('Bridle Page'),
+        ),
       ),
-    ));
+    );
   }
 }
