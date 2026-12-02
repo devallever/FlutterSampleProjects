@@ -2,7 +2,7 @@ import 'package:fluttersampleprojects/core/toast.dart';
 import 'package:material_ui/material_ui.dart';
 
 //game.dart
-import 'game.dart';
+import 'package:fluttersampleprojects/module/official/bridle/game.dart';
 
 class BridlePage extends StatelessWidget {
   const BridlePage({super.key});
@@ -38,7 +38,9 @@ class Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.bounceIn ,
       width: 60,
       height: 60,
       decoration: BoxDecoration(
