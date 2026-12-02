@@ -1,3 +1,4 @@
+import 'package:fluttersampleprojects/core/toast.dart';
 import 'package:material_ui/material_ui.dart';
 
 //game.dart
@@ -68,16 +69,73 @@ class GamePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Column(spacing: 5.0, children: [
-        for(final guess in _game.guesses)
-          Row(
-            spacing: 5.0,
-            children: [
-              for (final letter in guess)
-                Tile(letter.char,letter.type)
-            ],
-          )
-      ]),
+      child: Column(
+        spacing: 5.0,
+        children: [
+          for (final guess in _game.guesses)
+            Row(
+              spacing: 5.0,
+              children: [
+                for (final letter in guess) Tile(letter.char, letter.type),
+              ],
+            ),
+          GuessInput(
+            onSubmitGuess: (guess) {
+              print(guess);
+              toast(guess);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class GuessInput extends StatelessWidget {
+  GuessInput({super.key, required this.onSubmitGuess});
+
+  final void Function(String) onSubmitGuess;
+
+  final TextEditingController _controller = TextEditingController();
+
+  final FocusNode _focusNode = FocusNode();
+
+  void _onSubmitted() {
+    onSubmitGuess(_controller.text.trim());
+    _controller.clear();
+    _focusNode.requestFocus();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: TextField(
+              autofocus: true,
+              maxLength: 5,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(35)),
+                ),
+              ),
+              controller: _controller,
+              onSubmitted: (input) {
+                print(input);
+                _onSubmitted();
+              },
+            ),
+          ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.arrow_circle_up),
+          onPressed: () {
+            _onSubmitted();
+          },
+        ),
+      ],
     );
   }
 }
