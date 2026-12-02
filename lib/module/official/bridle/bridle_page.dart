@@ -61,23 +61,28 @@ class Tile extends StatelessWidget {
 }
 
 class GamePage extends StatefulWidget {
-  GamePage({super.key});
+  const GamePage({super.key});
 
   @override
   State<StatefulWidget> createState() => _GamePageState();
 }
 
-class GuessInput extends StatelessWidget {
-  GuessInput({super.key, required this.onSubmitGuess});
+class GuessInput extends StatefulWidget {
+  const GuessInput({super.key, required this.onSubmitGuess});
 
   final void Function(String) onSubmitGuess;
 
+  @override
+  State<StatefulWidget> createState() => _GuessInputState();
+}
+
+class _GuessInputState extends State<GuessInput> {
   final TextEditingController _controller = TextEditingController();
 
   final FocusNode _focusNode = FocusNode();
 
   void _onSubmitted() {
-    onSubmitGuess(_controller.text.trim());
+    widget.onSubmitGuess(_controller.text.trim());
     _controller.clear();
     _focusNode.requestFocus();
   }
@@ -116,7 +121,6 @@ class GuessInput extends StatelessWidget {
   }
 }
 
-
 class _GamePageState extends State<GamePage> {
   final Game _game = Game();
 
@@ -138,9 +142,9 @@ class _GamePageState extends State<GamePage> {
             onSubmitGuess: (guess) {
               setState(() {
                 _game.guess(guess);
+                print(guess);
+                toast(guess);
               });
-              print(guess);
-              toast(guess);
             },
           ),
         ],
