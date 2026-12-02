@@ -60,35 +60,11 @@ class Tile extends StatelessWidget {
   }
 }
 
-class GamePage extends StatelessWidget {
+class GamePage extends StatefulWidget {
   GamePage({super.key});
 
-  final Game _game = Game();
-
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Column(
-        spacing: 5.0,
-        children: [
-          for (final guess in _game.guesses)
-            Row(
-              spacing: 5.0,
-              children: [
-                for (final letter in guess) Tile(letter.char, letter.type),
-              ],
-            ),
-          GuessInput(
-            onSubmitGuess: (guess) {
-              print(guess);
-              toast(guess);
-            },
-          ),
-        ],
-      ),
-    );
-  }
+  State<StatefulWidget> createState() => _GamePageState();
 }
 
 class GuessInput extends StatelessWidget {
@@ -136,6 +112,39 @@ class GuessInput extends StatelessWidget {
           },
         ),
       ],
+    );
+  }
+}
+
+
+class _GamePageState extends State<GamePage> {
+  final Game _game = Game();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        spacing: 5.0,
+        children: [
+          for (final guess in _game.guesses)
+            Row(
+              spacing: 5.0,
+              children: [
+                for (final letter in guess) Tile(letter.char, letter.type),
+              ],
+            ),
+          GuessInput(
+            onSubmitGuess: (guess) {
+              setState(() {
+                _game.guess(guess);
+              });
+              print(guess);
+              toast(guess);
+            },
+          ),
+        ],
+      ),
     );
   }
 }
