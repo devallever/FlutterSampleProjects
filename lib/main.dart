@@ -1,3 +1,4 @@
+import 'package:fluttersampleprojects/module/official/wikipedia/wikipedia_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'module/official/bridle/bridle_page.dart';
@@ -98,6 +99,9 @@ class _HomePageState extends State<HomePage> {
               //NAVI
               Navigator.push(context, MaterialPageRoute(builder: (context) => BridlePage()));
             }, child: Text('Bridle')),
+            ElevatedButton(onPressed: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => WikipediaPage()));
+            }, child: Text('Wikipedia'))
           ],
         ),
       ),
