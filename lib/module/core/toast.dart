@@ -1,4 +1,3 @@
-
 import 'package:fluttertoast/fluttertoast.dart';
 
 void toast(String msg) {
