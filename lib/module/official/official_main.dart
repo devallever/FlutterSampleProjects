@@ -1,9 +1,11 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fluttersampleprojects/module/core/toast.dart';
 import 'package:fluttersampleprojects/module/data/item_fun_data.dart';
+import 'package:fluttersampleprojects/module/official/wikipedia/wikipedia_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/widget/base_fun_list_page.dart';
+import 'bridle/bridle_page.dart';
 
 class OfficialMain extends BaseFunListPage {
   @override
@@ -14,8 +16,7 @@ class OfficialMain extends BaseFunListPage {
         title: 'Bridle',
         desc: 'Flutter 官方教程 - Bridle',
         itemClick: (context, data) {
-          // Navigator.push(context, MaterialPageRoute(builder: (context) => BridlePage()));
-          toast('Bridle');
+          Navigator.push(context, MaterialPageRoute(builder: (context) => BridlePage()));
         },
       ),
     );
@@ -24,8 +25,7 @@ class OfficialMain extends BaseFunListPage {
         title: 'Wikipedia',
         desc: 'Flutter 官方教程 - Wikipedia',
         itemClick: (context, data) {
-          // Navigator.push(context, MaterialPageRoute(builder: (context) => BridlePage()));
-          toast('Wikipedia');
+          Navigator.push(context, MaterialPageRoute(builder: (context) => WikipediaPage()));
         },
       ),
     );
