@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:fluttersampleprojects/module/official/official_main.dart';
 
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
@@ -57,6 +58,9 @@ class MyApp extends BaseFunListPage {
           Navigator.push(context,
               MaterialPageRoute(builder: (context) => MvvmMain()))
         }));
+    funList.add(ItemFunData(title: "Flutter Official", desc: "Flutter 官方示例", itemClick: (context, data) => {
+        Navigator.push(context, MaterialPageRoute(builder: (context) => OfficialMain()))
+    }));
     return funList;
   }
 
