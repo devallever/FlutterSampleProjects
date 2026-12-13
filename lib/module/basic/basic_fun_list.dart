@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:fluttersampleprojects/module/basic/basic_widget_page_20261213.dart';
 import 'package:fluttersampleprojects/module/basic/page_data_trans.dart';
 import 'package:fluttersampleprojects/module/basic/page_widget_page.dart';
 import 'package:fluttersampleprojects/module/basic/provider_page.dart';
@@ -27,6 +27,13 @@ class BasicFunList2 extends BaseFunListPage {
               Navigator.push(getBuilderContext(),
                   MaterialPageRoute(builder: (context) => BasicWidgetPage()))
             }));
+    list.add(ItemFunData(
+        title: "基础控件20261213",
+        desc: "基础控件基本用法",
+        itemClick: (context, data) => {
+          Navigator.push(getBuilderContext(),
+              MaterialPageRoute(builder: (context) => BasicWidgetPage20261213()))
+        }));
     list.add(ItemFunData(
         title: "高级控件-列表",
         desc: "高级控件基本用法，列表",
