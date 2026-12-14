@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fluttersampleprojects/module/basic/label_text_view.dart';
+import 'package:fluttersampleprojects/module/core/toast.dart';
 import 'package:fluttersampleprojects/module/core/widget/base_title_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,12 +29,22 @@ class BasicWidgetPage20261213Content extends StatefulWidget {
 
 class BasicWidgetPage20261213ContentState
     extends State<BasicWidgetPage20261213Content> {
+  String assetsImage = 'lib/assets/default_image.jpg';
+  String assetsIcon = 'lib/assets/icon_home_recording_24.png';
+  String imageUrl =
+      'https://img1.baidu.com/it/u=857886782,2889028731&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=700';
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Center(
         child: Column(
-          children: [_layoutWidget(), _textWidget(), _imageWidget()],
+          children: [
+            _layoutWidget(),
+            _textWidget(),
+            _imageWidget(),
+            _buttonWidget(),
+          ],
         ),
       ),
     );
@@ -60,9 +71,6 @@ class BasicWidgetPage20261213ContentState
   }
 
   Widget _imageWidget() {
-    String assetsImage = 'lib/assets/default_image.jpg';
-    String imageUrl =
-        'https://img1.baidu.com/it/u=857886782,2889028731&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=700';
     return Column(
       children: [
         labelTextView("本地图片 Image + AssetImage"),
@@ -93,6 +101,69 @@ class BasicWidgetPage20261213ContentState
           width: 150,
           height: 150,
           fit: BoxFit.cover,
+        ),
+      ],
+    );
+  }
+
+  Widget _buttonWidget() {
+    return Column(
+      children: [
+        labelTextView("按钮 TextButton"),
+        TextButton(
+          onPressed: () {
+            toast("Clicked TextButton");
+          },
+          child: Text("TextButton"),
+        ),
+        labelTextView("按钮 OutlinedButton"),
+        OutlinedButton(
+          onPressed: () {
+            toast("Clicked OutlinedButton");
+          },
+          child: Text("OutlinedButton"),
+        ),
+        labelTextView("按钮 ElevatedButton"),
+        ElevatedButton(
+          onPressed: () {
+            toast("Clicked ElevatedButton");
+          },
+          child: Text("ElevatedButton"),
+        ),
+        labelTextView("带图标按钮 Container + ElevatedButton.icon"),
+        Container(
+          height: 48,
+          decoration: const BoxDecoration(),
+          child: ElevatedButton.icon(
+            style: ButtonStyle(
+              backgroundColor: WidgetStateProperty.all<Color>(Colors.blue),
+              elevation: WidgetStateProperty.all<double>(10),
+            ),
+            onPressed: () => {toast("Clicked ElevatedButton.icon")},
+            label: Text(
+              "ElevatedButton.icon",
+              style: TextStyle(color: Colors.white),
+            ),
+            icon: Image.asset(
+              assetsIcon,
+              width: 20,
+              height: 20,
+              color: Colors.white,
+            ),
+          ),
+        ),
+        labelTextView("按钮 ElevatedButton 修改样式"),
+        ElevatedButton(
+          style: ButtonStyle(
+            fixedSize: WidgetStateProperty.all<Size>(Size(150, 48)),
+            backgroundColor: WidgetStateProperty.all<Color>(Colors.blue),
+            elevation: WidgetStateProperty.all<double>(10),
+            shape: WidgetStateProperty.all<OutlinedBorder>(
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+            ),
+          ),
+          onPressed: () => {toast("Clicked ElevatedButton")},
+          child: Text("ElevatedButton", style: TextStyle(color: Colors.white)),
         ),
       ],
     );
